@@ -426,3 +426,335 @@ h1 span,h2 span{color:#65c2ff}
 #projects .project-bottom{
   border-top-color:#315573;
 }
+
+
+
+/* =========================================================
+   REFERENCE-INSPIRED CYBERSECURITY PORTFOLIO
+   Charcoal / midnight navy / electric blue
+   ========================================================= */
+
+:root{
+  --ink:#f4f8fc;
+  --soft:#d5e2ee;
+  --muted:#a8b8c8;
+  --blue:#55b8ff;
+  --blue-dark:#2698e8;
+  --blue-soft:#123552;
+  --mint:#55d6b0;
+  --line:#263d50;
+  --bg:#0d1c29;
+  --shadow:0 22px 55px rgba(0,0,0,.32);
+}
+
+html{background:#0a1621}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 78% 8%,rgba(35,112,164,.13),transparent 32rem),
+    #0a1621;
+}
+::selection{background:#1d6c9e;color:#fff}
+.skip-link{background:#102638;color:#fff}
+.site-header{
+  background:rgba(10,22,33,.94);
+  border-bottom:1px solid rgba(111,157,190,.17);
+}
+.brand{color:#f4f8fc}
+.brand-mark{
+  background:linear-gradient(145deg,#54c4ff,#1676bb);
+  box-shadow:0 7px 22px rgba(44,160,226,.28);
+}
+.brand-period{color:#55b8ff}
+.nav-links{color:#c1ceda}
+.nav-links a{transition:color .2s ease}
+.nav-links a:hover,.text-link:hover,.project-bottom a:hover{color:#75caff}
+.nav-links .nav-cta{
+  color:#071724;
+  background:linear-gradient(135deg,#ffb45b,#e58a32);
+  border-radius:8px;
+}
+.menu-toggle span{background:#eaf3fb}
+a:focus-visible,button:focus-visible{outline-color:#55b8ff}
+
+h1,h2,h3,h4{color:#f4f8fc}
+h1 span,h2 span{color:#55b8ff}
+.eyebrow{color:#65c5ff}
+.status-dot{background:#55d6b0;box-shadow:0 0 12px #55d6b080}
+
+/* HERO: dark security landing-page composition */
+.hero{
+  position:relative;
+  isolation:isolate;
+  width:min(1240px,calc(100% - 40px));
+  min-height:650px;
+  margin:18px auto 0;
+  padding:76px clamp(28px,6vw,82px);
+  overflow:hidden;
+  border:1px solid rgba(117,166,198,.18);
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 83% 48%,rgba(31,130,190,.22),transparent 26rem),
+    radial-gradient(circle at 8% 10%,rgba(255,255,255,.045),transparent 24rem),
+    linear-gradient(118deg,#202a31 0%,#14232e 56%,#102b3b 100%);
+  box-shadow:0 24px 70px rgba(0,0,0,.22);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.32;
+  background-image:radial-gradient(rgba(132,184,216,.45) .8px,transparent .8px);
+  background-size:14px 14px;
+  mask-image:linear-gradient(90deg,transparent 28%,#000 100%);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:440px;
+  height:440px;
+  right:-130px;
+  top:90px;
+  border:1px solid rgba(91,181,232,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(91,181,232,.025),0 0 0 58px rgba(91,181,232,.02);
+}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.hero .eyebrow{color:#91cfff}
+.greeting{color:#c2d0dc}
+.hero h1{
+  max-width:680px;
+  font-size:clamp(2.8rem,5.4vw,5rem);
+  line-height:1.06;
+  letter-spacing:-.055em;
+}
+.hero h1 span{
+  color:#f0a24b;
+}
+.hero-copy h2{
+  margin:20px 0 15px;
+  color:#dce8f1;
+  font-size:clamp(1.15rem,2vw,1.55rem);
+}
+.hero-copy h2 b{color:#f0a24b}
+.hero-summary{
+  max-width:570px;
+  color:#b8c7d3;
+  font-size:1rem;
+  line-height:1.8;
+}
+.hero-actions{margin-top:28px}
+.primary{
+  color:#061725;
+  background:linear-gradient(135deg,#63c6ff,#2798e4);
+  box-shadow:0 9px 24px rgba(37,151,222,.24);
+}
+.primary:hover{box-shadow:0 13px 30px rgba(37,151,222,.35)}
+.secondary{
+  color:#eaf4fb;
+  border-color:#60788b;
+  background:rgba(14,31,44,.55);
+}
+.secondary:hover{
+  color:#fff;
+  border-color:#69c3f5;
+  background:#17384f;
+}
+.hero-meta{color:#aebdca}
+.hero-meta span{display:inline-flex;align-items:center;gap:5px}
+
+/* Existing terminal becomes a glassy security console */
+.hero-visual{
+  min-height:430px;
+  perspective:1000px;
+}
+.glow{
+  width:390px;height:390px;
+  background:radial-gradient(circle,rgba(29,150,222,.42),rgba(18,86,132,.2) 48%,transparent 72%);
+  filter:blur(5px);
+}
+.terminal{
+  width:min(100%,460px);
+  border:1px solid rgba(113,190,231,.42);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(18,51,75,.96),rgba(8,26,41,.97));
+  box-shadow:0 25px 65px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);
+  transform:rotateY(-7deg) rotateX(2deg);
+}
+.terminal-head,.terminal-foot{
+  background:rgba(25,62,87,.88);
+  color:#a9c2d5;
+}
+.terminal-head{border-bottom:1px solid rgba(119,174,207,.18)}
+.terminal-body{color:#d1e1ed}
+.terminal-body b{color:#5cddb7}
+.terminal-body .dim{color:#87a2b8}
+.terminal-body .output,.terminal-body em{color:#70caff}
+.terminal-tags span{
+  background:#164567;
+  color:#bce6ff;
+  border:1px solid rgba(95,186,237,.2);
+}
+.terminal-foot{border-top:1px solid rgba(119,174,207,.18)}
+.float-chip{
+  border:1px solid rgba(116,188,228,.32);
+  background:rgba(12,38,57,.94);
+  color:#d8eaf6;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+  backdrop-filter:blur(10px);
+}
+.chip-a{right:-5px}
+.chip-b{left:-8px}
+
+/* Areas of focus strip */
+.focus-strip{
+  margin-top:0;
+  border-block:1px solid #233b4e;
+  background:#0d1e2b;
+}
+.focus-inner{min-height:92px}
+.focus-inner span{color:#7f9aaf}
+.focus-inner b{color:#d1deea}
+
+/* Main sections */
+.section{color:#edf4fa}
+.tint{background:#0d1e2b}
+.section-heading h2,.ethics-card h2,.contact-inner h2{color:#f4f8fc}
+.section-intro,.muted-copy p,.contact-inner>p:not(.eyebrow){color:#adbdcb}
+.about-lead{color:#e0ebf4}
+.text-link{color:#69c5ff}
+.note{color:#91a8ba}
+
+/* Skill cards */
+.skill-card{
+  background:linear-gradient(145deg,#142b3c,#102333);
+  border-color:#29465b;
+  box-shadow:0 12px 30px rgba(0,0,0,.14);
+}
+.skill-card:hover,.project-card:hover{
+  transform:translateY(-5px);
+  border-color:#4aaee8;
+  box-shadow:0 18px 38px rgba(0,0,0,.28);
+}
+.skill-card>i{
+  color:#8bd5ff;
+  background:#173e5a;
+}
+.skill-card h3,.project-card h3,.learning-list h3{color:#f2f7fb}
+.skill-card p,.project-description,.learning-list p{color:#b4c4d1}
+
+/* Projects */
+#projects{background:#10283a}
+.project-card{
+  background:linear-gradient(145deg,#142d40,#102536);
+  border-color:#2b4b62;
+  box-shadow:0 14px 34px rgba(0,0,0,.18);
+}
+.project-number{color:#91aabd}
+.status.complete{color:#8ce7ca;background:#12483f}
+.featured h3{color:#f5f9fc}
+.project-card h4{color:#83ceff}
+.workflow{color:#b9cbd9}
+.workflow b{color:#71caff}
+.project-visual{
+  border-color:#315671;
+  background:linear-gradient(145deg,#173e59,#102a3e);
+}
+.pipeline{
+  border-color:#315671;
+  background:#0d2538;
+  box-shadow:0 12px 28px rgba(0,0,0,.24);
+}
+.pipeline-head{border-bottom-color:#28475d}
+.pipeline-head b{color:#a8c1d3}
+.pipeline>div:not(.pipeline-head){
+  border-bottom-color:#203e53;
+  color:#c1d2df;
+}
+.pipeline footer{color:#8faabd}
+.project-visual>p{color:#9eb4c5}
+.detail-grid{border-top-color:#2b485d}
+.detail-grid h4{color:#8bd2ff}
+.detail-grid ul{color:#b9c9d6}
+.tags span{
+  background:#1a3b53;
+  color:#c4d8e6;
+}
+.project-bottom{
+  border-top-color:#2b485d;
+  color:#9fb3c2;
+}
+.project-bottom a{color:#75caff}
+.project-art{background:linear-gradient(135deg,#173d58,#102a3e)}
+.monitor{
+  background:#0c263a;
+  border-color:#315671;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+.monitor header{border-bottom-color:#29475d;color:#a9c0d1}
+.monitor>b{color:#76cbff}
+.bars{border-bottom-color:#315671}
+.assessment-art{background:linear-gradient(135deg,#183c57,#17464d)}
+.shield{background:#278dc5}
+.lines i{background:#3b6c8b}
+.assessment-art small{color:#b5cad9}
+
+/* Training rows */
+.learning-list{border-top-color:#29465a}
+.learning-list article{border-bottom-color:#29465a}
+.learning-icon{background:#173b55;color:#81d0ff}
+.learning-list article>b{color:#9fb6c7}
+
+/* Ethics and contact */
+.ethics-card{
+  border-color:#31536a;
+  background:linear-gradient(120deg,#15354c,#10283a);
+}
+.ethics-card h2{color:#f3f8fc}
+.ethics-card .muted-copy p{color:#b8c8d5}
+.ethics-card ul{
+  border-top-color:#31536a;
+  color:#c0cfdb;
+}
+.contact-section{background:#10283a}
+.contact-inner h2{color:#f3f8fc}
+.footer{
+  background:#081722;
+  border-top-color:#263e50;
+}
+.footer p,.footer-inner>a:last-child{color:#91a8b8}
+.footer .brand{color:#edf5fb}
+
+/* Smooth interaction and focus */
+.button,.skill-card,.project-card,.workflow-step,.evidence-card{
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+@media(max-width:900px){
+  .hero{min-height:auto;padding-top:58px;padding-bottom:58px}
+  .hero-visual{min-height:360px}
+}
+@media(max-width:640px){
+  .hero{
+    width:calc(100% - 24px);
+    margin-top:10px;
+    padding:48px 22px 36px;
+    border-radius:14px;
+  }
+  .hero::after{right:-230px;top:180px}
+  .hero-visual{min-height:310px}
+  .terminal{transform:none}
+  .nav-links{
+    background:#0b1d2b;
+    border-bottom-color:#294457;
+    box-shadow:0 12px 28px rgba(0,0,0,.32);
+  }
+  .nav-links a{color:#d9e6ef}
+  .nav-links .nav-cta{color:#071724}
+  .focus-inner{padding:20px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .terminal{transform:none}
+}
+
