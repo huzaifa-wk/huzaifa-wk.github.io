@@ -18,44 +18,52 @@
 @media(max-width:640px){.container{width:min(100% - 32px,1120px)}.section{padding:74px 0}.nav{min-height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 22px 22px;flex-direction:column;align-items:stretch;gap:15px;background:white;border-bottom:1px solid var(--line);box-shadow:0 8px 24px #16305210}.nav-links.open{display:flex}.nav-links .nav-cta{text-align:center}.hero{min-height:auto;padding-top:55px}.hero-visual{min-height:300px}.terminal{transform:none}.chip-a{right:0;top:15px}.chip-b{left:0;bottom:18px}.focus-inner{justify-content:flex-start;padding:19px 0}.focus-inner span{width:100%}.about-grid,.ethics-card{grid-template-columns:1fr}.skills-grid,.project-grid{grid-template-columns:1fr}.featured{grid-column:auto;padding:22px}.detail-grid{grid-template-columns:1fr;gap:0}.project-card{padding:21px}.learning-list article{grid-template-columns:42px 1fr;gap:13px}.learning-list article>b{grid-column:2}.ethics-card{padding:27px 22px}.footer-inner{padding:20px 0;flex-wrap:wrap}.footer p{order:3;width:100%;margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* FIX: Professional Ethics section layout */
+
+
+/* FINAL FIX - ETHICS SECTION */
 
 #ethics .ethics-card {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-    width: 100%;
-    align-items: start;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 24px !important;
+    padding: 42px !important;
 }
 
 #ethics .ethics-card > div {
-    max-width: 760px;
+    width: 100% !important;
+    max-width: 100% !important;
 }
 
-#ethics .ethics-card ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 40px;
-    width: 100%;
-    margin: 0;
-    padding: 24px 0 0 22px;
+#ethics .ethics-card > ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 25px 0 0 22px !important;
     border-top: 1px solid var(--line);
+    gap: 12px 35px !important;
 }
 
-#ethics .ethics-card li {
-    padding-left: 5px;
-    margin-bottom: 8px;
-    line-height: 1.8;
+#ethics .ethics-card > ul li {
+    width: 100% !important;
+    min-width: 0 !important;
+    line-height: 1.8 !important;
+    margin: 0 0 10px !important;
+    padding-left: 5px !important;
 }
 
-/* Mobile layout */
 @media (max-width: 640px) {
     #ethics .ethics-card {
-        padding: 25px 20px;
+        padding: 25px 20px !important;
     }
 
-    #ethics .ethics-card ul {
-        grid-template-columns: 1fr;
-        gap: 8px;
+    #ethics .ethics-card > ul {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
     }
 }
+
