@@ -190,3 +190,182 @@ h1 span,h2 span{color:var(--blue)}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   NAVY BLUE CYBERSECURITY THEME
+   ========================================================= */
+:root{
+  --ink:#eaf1fb;
+  --soft:#c7d6e8;
+  --muted:#a8bad0;
+  --blue:#55b8ff;
+  --blue-dark:#2495e8;
+  --blue-soft:#153b5e;
+  --mint:#42d6ad;
+  --line:#24435f;
+  --bg:#0b2340;
+  --shadow:0 18px 48px rgba(0,0,0,.28);
+}
+
+body{
+  color:var(--ink);
+  background:#071b33;
+}
+
+::selection{background:#1b5d8d;color:#fff}
+
+.skip-link{background:#102a43;color:#fff}
+
+.site-header{
+  background:rgba(7,27,51,.94);
+  border-bottom-color:var(--line);
+}
+
+.brand-mark{
+  background:linear-gradient(145deg,#38aaf5,#1769b5);
+  box-shadow:0 5px 12px rgba(56,170,245,.22);
+}
+
+.nav-links{color:#c1d1e4}
+.nav-links a:hover,.text-link:hover,.project-bottom a:hover{color:#8bd2ff}
+.nav-links .nav-cta{color:#8bd2ff;background:#123858}
+.menu-toggle span{background:var(--ink)}
+a:focus-visible,button:focus-visible{outline-color:#55b8ff88}
+
+.tint{background:#0b2340}
+.eyebrow{color:#65c2ff}
+h1 span,h2 span{color:#65c2ff}
+.section-intro,.greeting,.hero-summary,.muted-copy p,
+.skill-card p,.project-description,.learning-list p,
+.contact-inner>p:not(.eyebrow){color:var(--muted)}
+
+.hero-copy h2{color:#c5d7eb}
+.hero-copy h2 b{color:#7893b1}
+.hero-meta{color:#91a9c3}
+
+.glow{
+  background:radial-gradient(circle,rgba(37,133,202,.32),rgba(22,73,116,.18) 48%,transparent 72%);
+}
+.terminal{
+  border-color:#315573;
+  background:#0d2945;
+  box-shadow:var(--shadow);
+}
+.terminal-head,.terminal-foot{background:#102f4d;color:#9db4cc}
+.terminal-body{color:#b7c9dc}
+.terminal-body b{color:#52d6ad}
+.terminal-body .dim{color:#7892ad}
+.terminal-body .output,.terminal-body em{color:#71c8ff}
+.terminal-tags span{background:#173e60;color:#a8dcff}
+.float-chip{
+  border-color:#315573;
+  background:#102a43;
+  color:#c4d5e8;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+
+.focus-strip{border-color:var(--line);background:#0a2039}
+.focus-inner span{color:#7893ae}
+.focus-inner b{color:#c1d1e4}
+
+.about-lead{color:#d5e3f2}
+.text-link,.project-bottom a{color:#65c2ff}
+
+.skill-card,.project-card{
+  border-color:#294a68;
+  background:#102a43;
+}
+.skill-card:hover,.project-card:hover{
+  border-color:#39729d;
+  box-shadow:var(--shadow);
+}
+.skill-card>i{background:#173e60;color:#76caff}
+.note{color:#91a8c0}
+
+.status.complete{color:#73e2c0;background:#124b45}
+.project-number{color:#8ba4bd}
+.workflow{color:#a9bfd5}
+.workflow b{color:#71c8ff}
+
+.project-visual{
+  border-color:#294d6d;
+  background:linear-gradient(145deg,#123453,#0d2945);
+}
+.pipeline{
+  border-color:#315573;
+  background:#0d2945;
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.pipeline-head{border-bottom-color:#24435f}
+.pipeline-head b{color:#9db4cc}
+.pipeline>div:not(.pipeline-head){
+  border-bottom-color:#203f5c;
+  color:#b5c9dd;
+}
+.pipeline footer{color:#8da6c0}
+.project-visual>p{color:#91a9c3}
+
+.detail-grid{border-top-color:#294760}
+.detail-grid ul{color:#aec1d6}
+.tags span{background:#173650;color:#b2c9df}
+.project-bottom{border-top-color:#294760;color:#91a9c3}
+
+.project-art{
+  background:linear-gradient(135deg,#153d60,#102a43);
+}
+.monitor{
+  border-color:#315573;
+  background:#0c2945;
+  box-shadow:0 12px 25px rgba(0,0,0,.22);
+}
+.monitor header{border-bottom-color:#24435f;color:#a2b8ce}
+.monitor>b{color:#71c8ff}
+.bars{border-bottom-color:#315573}
+.assessment-art{background:linear-gradient(135deg,#16395a,#123e48)}
+.shield{background:#287fb9}
+.lines i{background:#315d7e}
+.assessment-art small{color:#a9bfd5}
+
+.learning-list{border-top-color:var(--line)}
+.learning-list article{border-bottom-color:var(--line)}
+.learning-icon{background:#153957;color:#76caff}
+.learning-list article>b{color:#91a9c3}
+
+.ethics-card{
+  border-color:#315573;
+  background:linear-gradient(120deg,#102f4d,#0d2945);
+}
+.ethics-card ul{
+  border-top-color:#315573;
+  color:#b7c9dc;
+}
+
+.contact-section{background:#0b2340}
+.footer{border-top-color:var(--line)}
+.footer p,.footer-inner>a:last-child{color:#91a9c3}
+
+.secondary{
+  border-color:#315573;
+  background:#15334f;
+  color:#dce9f7;
+}
+.secondary:hover{
+  border-color:#55b8ff;
+  color:#8bd2ff;
+  background:#194365;
+}
+.primary{
+  color:#061a2d;
+  background:linear-gradient(135deg,#70caff,#329ce5);
+  box-shadow:0 8px 20px rgba(45,153,224,.22);
+}
+.primary:hover{box-shadow:0 11px 24px rgba(45,153,224,.3)}
+
+@media(max-width:640px){
+  .nav-links{
+    background:#0a2039;
+    border-bottom-color:var(--line);
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+}
