@@ -369,3 +369,60 @@ h1 span,h2 span{color:#65c2ff}
     box-shadow:0 8px 24px rgba(0,0,0,.25);
   }
 }
+
+
+/* CASE STUDIES — distinct steel-navy section */
+#projects{
+  background:#123B5D;
+}
+#projects .section-heading h2,
+#projects .section-heading .section-intro{
+  color:#F1F5F9;
+}
+#projects .section-heading h2 span{
+  color:#75CAFF;
+}
+#projects .section-heading .eyebrow{
+  color:#8BD2FF;
+}
+#projects .project-card{
+  background:#102A43;
+  border-color:#315573;
+}
+#projects .project-card:hover{
+  border-color:#55B8FF;
+}
+#projects .project-card h3,
+#projects .project-card h4{
+  color:#F1F5F9;
+}
+#projects .project-description,
+#projects .workflow,
+#projects .detail-grid ul{
+  color:#B7C9DC;
+}
+#projects .project-number,
+#projects .project-bottom{
+  color:#A8BAD0;
+}
+#projects .project-bottom a,
+#projects .text-link{
+  color:#75CAFF;
+}
+#projects .project-visual{
+  background:linear-gradient(145deg,#153D5C,#102A43);
+  border-color:#315573;
+}
+#projects .project-art{
+  background:linear-gradient(135deg,#194766,#102A43);
+}
+#projects .monitor{
+  background:#0B2943;
+  border-color:#315573;
+}
+#projects .detail-grid{
+  border-top-color:#315573;
+}
+#projects .project-bottom{
+  border-top-color:#315573;
+}
