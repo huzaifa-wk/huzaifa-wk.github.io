@@ -758,3 +758,22 @@ h1 span,h2 span{color:#55b8ff}
   .terminal{transform:none}
 }
 
+
+/* FIX: make the Projects section background span the full viewport.
+   The section itself keeps its centered .container content width. */
+#projects{
+  position:relative;
+  isolation:isolate;
+  background:transparent !important;
+}
+#projects::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+  background:#10283a;
+}
