@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mediroza General Hospital web security assessment case study by Huzaifa Waheed Khan.">
+<meta name="theme-color" content="#f7f9fc">
+<title>Mediroza Web Security Assessment | Huzaifa Waheed Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172438;--muted:#68778b;--blue:#216bd0;--line:#e4eaf1;--pale:#f4f8fc;--green:#16866d;--white:#fff;--shadow:0 18px 55px rgba(24,48,82,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.7}a{color:var(--blue);text-decoration:none}.container{width:min(1080px,calc(100% - 40px));margin:auto}.topbar{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}.mark{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}.navlinks{display:flex;gap:24px;font-size:14px;font-weight:600;color:var(--muted)}.navlinks a{color:inherit}.back{font-size:14px;font-weight:700}.hero{padding:78px 0 58px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--blue);text-transform:uppercase}.hero h1{font:700 clamp(38px,6vw,62px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-2px;margin:18px 0}.hero h1 span,.section-title span{color:var(--blue)}.lead{font-size:18px;color:var(--muted);max-width:780px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{padding:7px 12px;border-radius:999px;background:var(--pale);border:1px solid var(--line);font-size:12px;font-weight:600;color:#53647a}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{display:inline-flex;padding:12px 17px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--line)}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.secondary{color:var(--ink);background:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px auto 68px}.stat{padding:20px;border:1px solid var(--line);border-radius:15px;background:#fff}.stat strong{display:block;font:700 25px "Space Grotesk";color:var(--ink)}.stat span{font-size:12px;color:var(--muted)}section.content{padding:66px 0;border-top:1px solid var(--line)}section.tint{background:var(--pale)}.section-title{font:700 clamp(27px,4vw,38px)/1.2 "Space Grotesk";letter-spacing:-1px;margin:10px 0 12px}.intro{max-width:740px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}h3{font:700 19px "Space Grotesk";margin:0 0 10px}h4{font-size:14px;margin:22px 0 7px}p{margin:0 0 12px}.muted{color:var(--muted)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px}.num{font:700 12px "Space Grotesk";color:var(--blue);letter-spacing:1px}.step h3{font-size:16px;margin:9px 0}.step p{font-size:13px;color:var(--muted);margin:0}.finding-list{display:grid;gap:12px;margin-top:26px}.finding{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.finding-id{width:42px;height:42px;border-radius:12px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px}.finding h3{font-size:16px;margin:0 0 5px}.finding p{font-size:13px;color:var(--muted);margin:0}.tag{font-size:11px;font-weight:700;color:#64748b;background:#f2f5f8;border-radius:999px;padding:5px 9px;white-space:nowrap}.positive{color:var(--green);background:#eaf7f3}.callout{border-left:3px solid var(--blue);background:#f2f7ff;padding:18px 20px;border-radius:0 12px 12px 0;margin-top:22px;color:#40536d}.list{padding-left:19px;color:var(--muted)}.list li{margin:8px 0}.ethics{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.footer{padding:30px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}.disclaimer{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:720px){.navlinks{gap:12px;font-size:12px}.stats{grid-template-columns:repeat(2,1fr)}.two,.ethics{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.finding{grid-template-columns:44px 1fr}.finding .tag{grid-column:2;justify-self:start}.hero{padding-top:55px}}
+@media(max-width:430px){.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.container{width:min(100% - 28px,1080px)}}
+</style>
+</head>
+<body>
+<header class="topbar"><nav class="nav container"><a class="brand" href="index.html"><span class="mark">H</span> HWK.</a><div class="navlinks"><a href="index.html#projects">Projects</a><a href="#methodology">Methodology</a><a href="#findings">Observations</a><a href="#ethics">Ethics</a></div><a class="back" href="index.html#projects">← Portfolio</a></nav></header>
+<main>
+<section class="hero container">
+<p class="eyebrow">CASE STUDY 03 / WEB SECURITY ASSESSMENT</p>
+<h1>Mediroza General Hospital<br><span>Security Assessment.</span></h1>
+<p class="lead">A NetworkWalks Week 4 black-box assessment focused on publicly observable web configuration, reconnaissance, TLS inspection, and evidence-led technical reporting.</p>
+<div class="meta"><span class="pill">NetworkWalks · Batch B083</span><span class="pill">22–27 November 2026</span><span class="pill">Black-box assessment</span><span class="pill">Non-invasive scope</span></div>
+<div class="hero-actions"><a class="btn primary" href="https://github.com/huzaifa-wk/Mediroza-Hospital-Penetration-Testing" target="_blank" rel="noopener noreferrer">View project repository ↗</a><a class="btn secondary" href="index.html#projects">Back to projects</a></div>
+<p class="disclaimer">Public portfolio summary. Sensitive target details, raw response data, identifiers, and operationally useful evidence have intentionally been omitted.</p>
+</section>
+<div class="container stats">
+<div class="stat"><strong>6</strong><span>Assessment phases documented</span></div>
+<div class="stat"><strong>5</strong><span>Primary findings / observations</span></div>
+<div class="stat"><strong>12</strong><span>Evidence files checksum-verified</span></div>
+<div class="stat"><strong>0</strong><span>Confirmed exploitable vulnerabilities</span></div>
+</div>
+<section class="content tint" id="overview"><div class="container">
+<p class="eyebrow">01 / PROJECT OVERVIEW</p><h2 class="section-title">Objective & <span>scope.</span></h2>
+<p class="intro">The objective was to perform a limited, evidence-based review of publicly observable web and infrastructure characteristics, document security-relevant observations, and recommend sensible hardening steps. The project brief stated that authorization had been secured.</p>
+<div class="two" style="margin-top:28px">
+<article class="panel"><h3>Assessment objectives</h3><ul class="list"><li>Collect publicly available DNS and domain information.</li><li>Identify observable web technologies and server response characteristics.</li><li>Inspect HTTP response headers and TLS configuration signals.</li><li>Review publicly accessible login-page behavior without attempting authentication.</li><li>Preserve evidence integrity and prepare a technical report.</li></ul></article>
+<article class="panel"><h3>Scope boundaries</h3><ul class="list"><li>Limited, non-invasive reconnaissance of the approved public-facing target.</li><li>No brute force, denial-of-service, or intrusive testing.</li><li>No authentication bypass or exploitation.</li><li>No access to or collection of real patient, employee, or shareholder information.</li><li>No claim of a confirmed vulnerability where evidence did not establish one.</li></ul></article>
+</div></div></section>
+<section class="content" id="methodology"><div class="container">
+<p class="eyebrow">02 / METHODOLOGY</p><h2 class="section-title">A structured <span>reconnaissance workflow.</span></h2>
+<p class="intro">The work progressed through six documented phases, using low-impact requests and recording the outputs for later review.</p>
+<div class="steps">
+<article class="step"><span class="num">PHASE 01</span><h3>DNS & footprinting</h3><p>Reviewed public A, NS, MX, and WHOIS information to understand the domain's visible infrastructure footprint.</p></article>
+<article class="step"><span class="num">PHASE 02</span><h3>Technology identification</h3><p>Used WhatWeb at low aggression to identify observable server and web technology indicators.</p></article>
+<article class="step"><span class="num">PHASE 03</span><h3>HTTP response review</h3><p>Used curl to inspect homepage response status and selected HTTP security-header behavior.</p></article>
+<article class="step"><span class="num">PHASE 04</span><h3>TLS certificate review</h3><p>Used OpenSSL to inspect the presented certificate's subject, issuer, and validity information.</p></article>
+<article class="step"><span class="num">PHASE 05</span><h3>TLS protocol checks</h3><p>Tested TLS 1.2 and TLS 1.3 negotiation and recorded certificate-verification results.</p></article>
+<article class="step"><span class="num">PHASE 06</span><h3>Evidence & reporting</h3><p>Organized reconnaissance outputs, generated SHA-256 checksums, maintained redacted records, and prepared the final report.</p></article>
+</div>
+<div class="callout"><strong>Tools used:</strong> Kali Linux, dig, WHOIS, WhatWeb, curl, OpenSSL, and SHA-256 checksum utilities.</div>
+</div></section>
+<section class="content tint" id="findings"><div class="container">
+<p class="eyebrow">03 / RESULTS</p><h2 class="section-title">Findings & <span>observations.</span></h2>
+<p class="intro">The report distinguished informational observations from verified positive results. None of the documented checks demonstrated an exploitable vulnerability.</p>
+<div class="finding-list">
+<article class="finding"><div class="finding-id">F-01</div><div><h3>Public DNS information</h3><p>Public DNS and domain records exposed ordinary infrastructure metadata. This is expected behavior and was not treated as a vulnerability.</p></div><span class="tag">Informational</span></article>
+<article class="finding"><div class="finding-id">F-02</div><div><h3>Web technology identification</h3><p>Low-aggression fingerprinting identified LiteSpeed and HTML5 indicators. The fingerprinting request received a 403 response; technology identification alone does not prove a weakness.</p></div><span class="tag">Informational</span></article>
+<article class="finding"><div class="finding-id">F-03</div><div><h3>HTTP security-header observations</h3><p>Selected recommended headers were absent from captured homepage responses. This was recorded as a hardening opportunity requiring broader verification, not as a confirmed exploit path.</p></div><span class="tag">Review recommended</span></article>
+<article class="finding"><div class="finding-id">F-04</div><div><h3>TLS certificate inspection</h3><p>The certificate was retrieved and its displayed validity period included the assessment date. A complete certificate-chain and configuration audit was outside the completed test scope.</p></div><span class="tag">Informational</span></article>
+<article class="finding"><div class="finding-id">F-05</div><div><h3>TLS 1.2 and TLS 1.3 support</h3><p>Both tested protocol connections succeeded, and OpenSSL reported successful certificate verification. This is a positive observation limited to the tested connections.</p></div><span class="tag positive">Positive observation</span></article>
+<article class="finding"><div class="finding-id">F-06</div><div><h3>Public login and session-response differences</h3><p>Public login pages and response-header behavior were observed. Differences in captured session-cookie behavior were documented as requiring verification; no authentication weakness was established.</p></div><span class="tag">Informational</span></article>
+</div>
+<div class="callout"><strong>Key conclusion:</strong> The assessment identified configuration-review opportunities and documented positive TLS results. It did not confirm exploitation, unauthorized access, or exposure of confidential records.</div>
+</div></section>
+<section class="content" id="recommendations"><div class="container">
+<p class="eyebrow">04 / SECURITY IMPROVEMENTS</p><h2 class="section-title">Recommendations & <span>next steps.</span></h2>
+<div class="two" style="margin-top:26px">
+<article class="panel"><h3>Hardening recommendations</h3><ul class="list"><li>Review and apply suitable HTTP security headers after compatibility testing.</li><li>Monitor certificate expiration and review the full TLS configuration periodically.</li><li>Review DNS records and remove obsolete entries where appropriate.</li><li>Standardize session initialization and review cookie attributes across application portals.</li><li>Consider publishing a security.txt contact and disclosure policy.</li></ul></article>
+<article class="panel"><h3>Further assessment requirements</h3><ul class="list"><li>Obtain explicit written rules of engagement for any deeper testing.</li><li>Use a staging environment and approved test accounts.</li><li>Use synthetic patient and employee records only.</li><li>Verify authentication, authorization, and session controls safely.</li><li>Retain redacted evidence and document limitations clearly.</li></ul></article>
+</div></div></section>
+<section class="content tint" id="evidence"><div class="container">
+<p class="eyebrow">05 / EVIDENCE & REPORTING</p><h2 class="section-title">Evidence-led <span>documentation.</span></h2>
+<p class="intro">Reconnaissance outputs were organized in the project repository. A checksum verification run reported all 12 files in the original checksum list as successfully verified. Two later redacted login-header records had separate recorded checksums and were not part of that original 12-file verification run.</p>
+<div class="two" style="margin-top:26px">
+<article class="panel"><h3>Evidence handling</h3><ul class="list"><li>Organized command outputs and report artifacts.</li><li>Used SHA-256 to support integrity checking.</li><li>Retained redacted login-response records rather than raw session identifiers.</li><li>Kept findings tied to evidence and stated limitations.</li></ul></article>
+<article class="panel"><h3>Deliverables</h3><ul class="list"><li>Updated reconnaissance assessment report.</li><li>Findings register with classifications and recommendations.</li><li>Reconnaissance summary.</li><li>Evidence checksum record.</li><li>Final technical report for the training project.</li></ul><a class="btn primary" style="margin-top:10px" href="https://github.com/huzaifa-wk/Mediroza-Hospital-Penetration-Testing" target="_blank" rel="noopener noreferrer">Explore repository ↗</a></article>
+</div></div></section>
+<section class="content" id="ethics"><div class="container ethics">
+<div><p class="eyebrow">06 / RESPONSIBLE SECURITY</p><h2 class="section-title">Safety, privacy & <span>professional conduct.</span></h2></div>
+<div><ul class="list"><li>Testing was described as authorized in the project brief and remained limited to non-invasive activities documented in the report.</li><li>No real patient reports or confidential patient, employee, or shareholder information were accessed or retained.</li><li>Raw session identifiers and sensitive response details must not be published.</li><li>Public portfolio material should remain sanitized and avoid exposing unnecessary target-specific operational details.</li><li>Conclusions are limited to the evidence collected; no unverified vulnerability claims are made.</li></ul></div>
+</div></section>
+<section class="content tint"><div class="container" style="text-align:center;padding:20px 0"><p class="eyebrow">PROJECT SOURCE</p><h2 class="section-title">Review the work. <span>Inspect the methodology.</span></h2><p class="intro" style="margin:0 auto 24px">The repository contains the project documentation and supporting materials. Sensitive or identifying evidence should remain redacted in public releases.</p><a class="btn primary" href="https://github.com/huzaifa-wk/Mediroza-Hospital-Penetration-Testing" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a></div></section>
+</main>
+<footer class="footer"><div class="container foot"><span>© 2026 Huzaifa Waheed Khan · Cybersecurity Portfolio</span><a href="index.html">Back to main portfolio ↑</a></div></footer>
+</body></html>
