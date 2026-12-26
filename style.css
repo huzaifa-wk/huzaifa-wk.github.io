@@ -63,7 +63,7 @@ h1 span,h2 span{color:var(--blue)}
 .terminal-foot{font-size:.56rem;letter-spacing:.06em}
 .terminal-foot i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#25b58b}
 .float-chip{position:absolute;z-index:2;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:white;color:#53647b;box-shadow:0 8px 24px #16305210;font-size:.7rem;font-weight:700}
-.chip-a{top:45px;right:0}.chip-b{bottom:48px;left:0}
+.chip-a{top:45px;right:-8px}.chip-b{bottom:48px;left:-12px}
 .focus-strip{border-block:1px solid var(--line);background:#fbfcfe}
 .focus-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
 .focus-inner span{color:#9aa6b7;font-size:.67rem;font-weight:700;letter-spacing:.13em}
@@ -777,6 +777,3 @@ h1 span,h2 span{color:#55b8ff}
   transform:translateX(-50%);
   background:#10283a;
 }
-
-/* Phase 1: prevent horizontal overflow from decorative elements */
-body{overflow-x:clip}
