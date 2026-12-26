@@ -1,407 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Hands-on Wazuh SIEM SOC laboratory case study by Huzaifa Waheed Khan, documenting Linux endpoint monitoring, FIM, SSH brute-force detection and MITRE ATT&CK mapping.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Hands-on Wazuh SIEM SOC laboratory case study by Huzaifa Waheed Khan, documenting Linux endpoint monitoring, FIM, SSH brute-force detection and MITRE ATT&amp;CK mapping." name="description"/>
 <title>Wazuh SIEM SOC Lab | Huzaifa Waheed Khan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case-study.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 
-<style>
-  /* CASE STUDY — NAVY / BLUE THEME */
 
-  .case-hero {
-    padding: 78px 0 58px;
-    background: linear-gradient(135deg, #0b2945, #071b33 75%);
-    border-bottom: 1px solid #244766;
-  }
 
-  .case-hero .eyebrow,
-  .case-section .eyebrow {
-    color: #75caff;
-  }
-
-  .case-hero h1 {
-    max-width: 850px;
-    color: #f1f5f9;
-    font-size: clamp(2.45rem, 5vw, 4.2rem);
-  }
-
-  .case-hero h1 span,
-  .case-section h2 span {
-    color: #55b8ff;
-  }
-
-  .case-hero .lead {
-    max-width: 790px;
-    color: #c1d2e3;
-    font-size: 1.08rem;
-    line-height: 1.8;
-  }
-
-  .case-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 24px 0;
-  }
-
-  .case-meta span {
-    padding: 8px 12px;
-    border: 1px solid #315573;
-    border-radius: 7px;
-    background: #102f4c;
-    color: #dcecff;
-    font-size: .75rem;
-    font-weight: 600;
-  }
-
-  .case-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-  }
-
-  .case-section {
-    padding: 66px 0;
-    background: #071b33;
-    color: #f1f5f9;
-  }
-
-  .case-section.tint {
-    background: #0c2944;
-  }
-
-  .case-section h2 {
-    margin: 0 0 16px;
-    color: #f1f5f9;
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    line-height: 1.3;
-  }
-
-  .case-copy {
-    max-width: 800px;
-    color: #c1d2e3;
-    line-height: 1.8;
-  }
-
-  /* METRIC CARDS */
-
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  .metric,
-  .case-card {
-    padding: 24px;
-    border: 1px solid #294b68;
-    border-radius: 14px;
-    background: #102a43;
-    box-shadow: 0 10px 28px #020d1b35;
-    transition: transform .25s ease, border-color .25s ease;
-  }
-
-  .metric:hover,
-  .case-card:hover {
-    transform: translateY(-4px);
-    border-color: #55b8ff;
-  }
-
-  .metric b {
-    display: block;
-    color: #55b8ff;
-    font: 700 1.85rem "Space Grotesk", sans-serif;
-  }
-
-  .metric span {
-    color: #c1d2e3;
-    font-size: .85rem;
-  }
-
-  /* WORKFLOW */
-
-  .workflow-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 28px;
-  }
-
-  .workflow-step {
-    padding: 20px;
-    border: 1px solid #315573;
-    border-radius: 12px;
-    background: #102a43;
-    transition: transform .25s ease, border-color .25s ease;
-  }
-
-  .workflow-step:hover {
-    transform: translateY(-3px);
-    border-color: #55b8ff;
-  }
-
-  .workflow-step small {
-    color: #55b8ff;
-    font-weight: 700;
-    letter-spacing: .1em;
-  }
-
-  .workflow-step b {
-    display: block;
-    margin: 8px 0;
-    color: #f1f5f9;
-    font-size: .95rem;
-  }
-
-  .workflow-step p {
-    margin: 0;
-    color: #c1d2e3;
-    font-size: .82rem;
-    line-height: 1.6;
-  }
-
-  /* RESULT CARDS */
-
-  .result-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 26px;
-  }
-
-  .case-card h3 {
-    margin: 0 0 12px;
-    color: #75caff;
-    font-size: 1.08rem;
-  }
-
-  .case-card p,
-  .case-card li {
-    color: #c1d2e3;
-    font-size: .88rem;
-    line-height: 1.8;
-  }
-
-  .case-card strong {
-    color: #f1f5f9;
-  }
-
-  .case-card ul {
-    padding-left: 19px;
-    margin: 8px 0;
-  }
-
-  .case-card li {
-    margin-bottom: 5px;
-  }
-
-  /* TERMINAL OUTPUT */
-
-  .terminal-output {
-    margin-top: 22px;
-    padding: 24px;
-    border: 1px solid #315573;
-    border-radius: 13px;
-    background: #041321;
-    color: #dcecff;
-    box-shadow: 0 12px 30px #020d1b55;
-    font: .83rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace;
-    overflow-wrap: anywhere;
-  }
-
-  .terminal-output .green {
-    color: #65d6ad;
-  }
-
-  .terminal-output .blue {
-    color: #75caff;
-  }
-
-  .terminal-output .amber {
-    color: #ffd27a;
-  }
-
-  /* EVIDENCE NOTE */
-
-  .evidence-note {
-    margin-top: 24px;
-    padding: 20px 22px;
-    border-left: 4px solid #55b8ff;
-    border-radius: 0 10px 10px 0;
-    background: #123b5d;
-    color: #e0efff;
-    line-height: 1.8;
-  }
-
-  .stack-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-  }
-
-  .stack-tags span {
-    padding: 8px 12px;
-    border: 1px solid #315573;
-    border-radius: 7px;
-    background: #102f4c;
-    color: #dcecff;
-    font-size: .78rem;
-    font-weight: 600;
-  }
-
-  /* PROJECT EVIDENCE */
-
-  .evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 28px;
-  }
-
-  .evidence-card {
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid #315573;
-    border-radius: 14px;
-    background: #102a43;
-    box-shadow: 0 8px 24px #020d1b40;
-    transition: transform .25s ease, border-color .25s ease;
-  }
-
-  .evidence-card:hover {
-    transform: translateY(-4px);
-    border-color: #55b8ff;
-  }
-
-  .evidence-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 420px;
-    object-fit: contain;
-    background: #041321;
-    padding: 10px;
-  }
-
-  .evidence-card figcaption {
-    padding: 16px;
-    color: #c1d2e3;
-    font-size: .84rem;
-    line-height: 1.65;
-  }
-
-  .evidence-card figcaption strong {
-    display: block;
-    color: #75caff;
-    font-size: .95rem;
-    margin-bottom: 5px;
-  }
-
-  .evidence-disclaimer {
-    margin-top: 22px;
-    color: #b7c9dc;
-    font-size: .84rem;
-    line-height: 1.7;
-  }
-
-  /* NOTES AND FOOTER AREA */
-
-  .case-section .note {
-    margin-top: 22px;
-    color: #b7c9dc;
-    line-height: 1.7;
-  }
-
-  .back-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    align-items: center;
-    margin-top: 30px;
-  }
-
-  /* BUTTONS */
-
-  .case-hero .button.primary,
-  .case-section .button.primary {
-    background: linear-gradient(135deg, #75caff, #2998e5);
-    color: #061b30;
-    border: 1px solid #75caff;
-  }
-
-  .case-hero .button.secondary,
-  .case-section .button.secondary {
-    background: #123b5d;
-    color: #f1f5f9;
-    border: 1px solid #315573;
-  }
-
-  .case-hero .button:hover,
-  .case-section .button:hover {
-    filter: brightness(1.12);
-    transform: translateY(-2px);
-  }
-
-  /* RESPONSIVE DESIGN */
-
-  @media(max-width:760px) {
-    .case-grid,
-    .workflow-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .result-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media(max-width:650px) {
-    .evidence-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media(max-width:520px) {
-    .case-grid,
-    .workflow-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .case-hero {
-      padding: 55px 0 40px;
-    }
-
-    .case-section {
-      padding: 52px 0;
-    }
-  }
-</style>
-
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/><link href="report.css" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><nav class="nav container" aria-label="Main navigation">
+<header class="site-header"><nav aria-label="Main navigation" class="nav container">
 <a class="brand" href="index.html"><span class="brand-mark">H</span><span>HWK<span class="brand-period">.</span></span></a>
 <div class="nav-links" style="display:flex"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#learning">Training</a><a class="nav-cta" href="index.html#contact">Contact</a></div>
 </nav></header>
-<main id="main">
+<main id="main"><nav aria-label="On this page" class="toc"><a href="#part-1">Building a practical SOC monitoring environment.</a><a href="#part-2">How the lab was connected.</a><a href="#part-3">Centralized monitoring setup.</a><a href="#part-4">Detecting unexpected file changes.</a><a href="#part-5">Detecting repeated authentication failures.</a><a href="#part-6">Adding attacker-behaviour context.</a><a href="#part-7">What the lab demonstrated.</a><a href="#part-8">Built, tested and documented.</a></nav>
 <section class="case-hero"><div class="container">
 <p class="case-kicker">HANDS-ON SOC PROJECT / TECHNICAL CASE STUDY</p>
 <h1>Enterprise Security Monitoring &amp; <span>Threat Detection</span> Using Wazuh SIEM</h1>
 <p class="case-lead">A practical Security Operations Center laboratory built to collect, monitor and investigate Linux security events. The lab demonstrates endpoint monitoring, File Integrity Monitoring, SSH brute-force detection and MITRE ATT&amp;CK mapping through the Wazuh Dashboard.</p>
 <div class="case-meta"><span>Completed lab implementation</span><span>Wazuh 4.7.5</span><span>Ubuntu Server 22.04</span><span>Kali Linux</span><span>VMware Workstation</span></div>
-<div class="case-actions"><a class="primary" href="index.html#projects">Back to portfolio</a><a class="secondary" href="https://github.com/huzaifa-wk" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
+<div class="case-actions"><a class="primary" href="index.html#projects">Back to portfolio</a><a class="secondary" href="https://github.com/huzaifa-wk" rel="noopener noreferrer" target="_blank">GitHub profile ↗</a></div>
 </div></section>
-
-<section class="case-section container">
+<section class="case-section container" id="part-1">
 <p class="case-kicker">01 / PROJECT OVERVIEW</p><h2>Building a practical <span>SOC monitoring environment.</span></h2>
 <p class="case-copy">The project deployed Wazuh as a centralized SIEM platform in a virtualized lab. A monitored Ubuntu endpoint forwarded security events to the Wazuh Manager, while Kali Linux was used to generate controlled SSH authentication failures for detection testing. The Wazuh Dashboard was used to review alerts, endpoint status, FIM events and MITRE ATT&amp;CK context.</p>
 <div class="case-grid">
@@ -411,17 +36,15 @@
 </div>
 <p class="note"><strong>Environment note:</strong> The report identifies VMware Workstation, a Windows 11 host, Ubuntu Server 22.04, Kali Linux and a monitored Ubuntu endpoint. The Wazuh Manager and monitored endpoint roles are described separately in the report.</p>
 </section>
-
-<section class="case-section soft"><div class="container">
+<section class="case-section soft" id="part-2"><div class="container">
 <p class="case-kicker">02 / LAB ARCHITECTURE</p><h2>How the lab <span>was connected.</span></h2>
 <p class="case-copy">The Ubuntu Server hosted the Wazuh Manager, Indexer and Dashboard. A Wazuh Agent on the monitored Ubuntu endpoint collected system and authentication events and forwarded them for centralized analysis. Kali Linux generated controlled SSH login failures against the monitored endpoint.</p>
 <div class="gallery">
-<figure class="shot"><img src="wazuh_evidence/lab-architecture.png" alt="Architecture diagram from the Wazuh SIEM project report"><figcaption>Figure — Lab architecture diagram (report page 9).</figcaption></figure>
-<figure class="shot"><img src="wazuh_evidence/connected-agent.png" alt="Wazuh connected agent evidence"><figcaption>Figure — Connected Wazuh Agent (report page 11).</figcaption></figure>
+<figure class="shot"><img alt="Architecture diagram from the Wazuh SIEM project report" src="wazuh_evidence/lab-architecture.png"/><figcaption>Figure — Lab architecture diagram (report page 9).</figcaption></figure>
+<figure class="shot"><img alt="Wazuh connected agent evidence" src="wazuh_evidence/connected-agent.png"/><figcaption>Figure — Connected Wazuh Agent (report page 11).</figcaption></figure>
 </div>
 </div></section>
-
-<section class="case-section container">
+<section class="case-section container" id="part-3">
 <p class="case-kicker">03 / DEPLOYMENT &amp; CONFIGURATION</p><h2>Centralized monitoring <span>setup.</span></h2>
 <div class="two-col">
 <article class="case-card"><h3>Wazuh Manager deployment</h3><p>Wazuh Server 4.7.5 was installed on Ubuntu Server 22.04 LTS. The report states that the Wazuh Manager, Indexer and Dashboard services were verified before endpoint monitoring was configured.</p></article>
@@ -429,19 +52,17 @@
 <article class="case-card"><h3>Dashboard configuration</h3><p>The dashboard was used to view active agents, security events, rule-based alerts, MITRE ATT&amp;CK mappings and File Integrity Monitoring events.</p></article>
 <article class="case-card"><h3>Virtualized environment</h3><p>VMware Workstation provided an isolated lab environment on a Windows 11 host for the Wazuh infrastructure and security testing machines.</p></article>
 </div>
-<div class="gallery"><figure class="shot"><img src="wazuh_evidence/dashboard-overview.png" alt="Wazuh dashboard overview"><figcaption>Figure — Wazuh Dashboard overview (report page 12).</figcaption></figure></div>
+<div class="gallery"><figure class="shot"><img alt="Wazuh dashboard overview" src="wazuh_evidence/dashboard-overview.png"/><figcaption>Figure — Wazuh Dashboard overview (report page 12).</figcaption></figure></div>
 </section>
-
-<section class="case-section soft"><div class="container">
+<section class="case-section soft" id="part-4"><div class="container">
 <p class="case-kicker">04 / FILE INTEGRITY MONITORING</p><h2>Detecting unexpected <span>file changes.</span></h2>
 <p class="case-copy">Monitored directories were configured in the Wazuh Agent. During testing, files in those directories were modified manually. Wazuh detected integrity events and displayed details such as file path, timestamp, event severity and alert description.</p>
 <div class="gallery">
-<figure class="shot"><img src="wazuh_evidence/fim-alerts-1.png" alt="File Integrity Monitoring alerts from Wazuh"><figcaption>Figure — FIM alert evidence (report page 14).</figcaption></figure>
-<figure class="shot"><img src="wazuh_evidence/fim-alerts-2.png" alt="Additional File Integrity Monitoring alerts from Wazuh"><figcaption>Figure — Additional FIM alert evidence (report page 15).</figcaption></figure>
+<figure class="shot"><img alt="File Integrity Monitoring alerts from Wazuh" src="wazuh_evidence/fim-alerts-1.png"/><figcaption>Figure — FIM alert evidence (report page 14).</figcaption></figure>
+<figure class="shot"><img alt="Additional File Integrity Monitoring alerts from Wazuh" src="wazuh_evidence/fim-alerts-2.png"/><figcaption>Figure — Additional FIM alert evidence (report page 15).</figcaption></figure>
 </div>
 </div></section>
-
-<section class="case-section container">
+<section class="case-section container" id="part-5">
 <p class="case-kicker">05 / SSH BRUTE-FORCE DETECTION</p><h2>Detecting repeated <span>authentication failures.</span></h2>
 <p class="case-copy">Kali Linux was used to perform multiple failed SSH login attempts against the monitored Ubuntu endpoint using invalid credentials. The endpoint recorded authentication failures, the Wazuh Agent forwarded the events, and Wazuh generated alerts as the failures accumulated.</p>
 <div class="case-card" style="margin-top:22px">
@@ -454,14 +75,13 @@
 </ul>
 </div>
 <div class="gallery">
-<figure class="shot"><img src="wazuh_evidence/ssh-authentication-alert.png" alt="SSH authentication failure alert"><figcaption>Figure — SSH authentication failure alert (report page 18).</figcaption></figure>
-<figure class="shot"><img src="wazuh_evidence/ssh-detection-alerts.png" alt="SSH detection alert screenshots"><figcaption>Figure — SSH detection alerts (report page 19).</figcaption></figure>
-<figure class="shot"><img src="wazuh_evidence/ssh-brute-force-alert.png" alt="SSH brute-force alert evidence"><figcaption>Figure — SSH brute-force detection (report page 20).</figcaption></figure>
+<figure class="shot"><img alt="SSH authentication failure alert" src="wazuh_evidence/ssh-authentication-alert.png"/><figcaption>Figure — SSH authentication failure alert (report page 18).</figcaption></figure>
+<figure class="shot"><img alt="SSH detection alert screenshots" src="wazuh_evidence/ssh-detection-alerts.png"/><figcaption>Figure — SSH detection alerts (report page 19).</figcaption></figure>
+<figure class="shot"><img alt="SSH brute-force alert evidence" src="wazuh_evidence/ssh-brute-force-alert.png"/><figcaption>Figure — SSH brute-force detection (report page 20).</figcaption></figure>
 </div>
 <p class="note"><strong>Responsible testing:</strong> The report describes controlled authentication-failure testing against the lab's monitored Ubuntu endpoint. It does not claim access was successfully obtained.</p>
 </section>
-
-<section class="case-section soft"><div class="container">
+<section class="case-section soft" id="part-6"><div class="container">
 <p class="case-kicker">06 / MITRE ATT&amp;CK MAPPING</p><h2>Adding attacker-behaviour <span>context.</span></h2>
 <p class="case-copy">The report documents MITRE ATT&amp;CK mappings associated with the generated SSH brute-force activity. These mappings help analysts categorize observed behaviour and provide context for investigation.</p>
 <div class="two-col">
@@ -469,11 +89,10 @@
 <article class="case-card"><h3>T1021.004 — SSH</h3><p>Remote service access using Secure Shell.</p></article>
 </div>
 <div class="gallery">
-<figure class="shot"><img src="wazuh_evidence/mitre-attack-mapping.png" alt="MITRE ATT&CK mapping in the Wazuh Dashboard"><figcaption>Figure — MITRE ATT&amp;CK mapping in Wazuh Dashboard (report page 22).</figcaption></figure>
+<figure class="shot"><img alt="MITRE ATT&amp;CK mapping in the Wazuh Dashboard" src="wazuh_evidence/mitre-attack-mapping.png"/><figcaption>Figure — MITRE ATT&amp;CK mapping in Wazuh Dashboard (report page 22).</figcaption></figure>
 </div>
 </div></section>
-
-<section class="case-section container">
+<section class="case-section container" id="part-7">
 <p class="case-kicker">07 / RESULTS &amp; LEARNING</p><h2>What the lab <span>demonstrated.</span></h2>
 <div class="two-col">
 <article class="case-card"><h3>Verified project outcomes in the report</h3><ul><li>Wazuh Manager deployment and agent registration.</li><li>File Integrity Monitoring event detection.</li><li>SSH brute-force authentication-failure detection.</li><li>MITRE ATT&amp;CK mapping.</li><li>Centralized security-event monitoring and dashboard investigation.</li></ul></article>
@@ -482,11 +101,10 @@
 <div class="tags"><span>Wazuh SIEM</span><span>Ubuntu Server</span><span>Kali Linux</span><span>Linux Administration</span><span>Log Analysis</span><span>File Integrity Monitoring</span><span>SSH Monitoring</span><span>MITRE ATT&amp;CK</span><span>VMware Workstation</span></div>
 <p class="note"><strong>Future scope, not completed features:</strong> The report lists Windows endpoint monitoring, Sysmon, Suricata, VirusTotal integration, Active Response, email notifications, multi-agent deployment and custom rules as possible future improvements. These are not presented here as completed work.</p>
 </section>
-
-<section class="case-section soft"><div class="container">
+<section class="case-section soft" id="part-8"><div class="container">
 <p class="case-kicker">08 / PROJECT DOCUMENTATION</p><h2>Built, tested and <span>documented.</span></h2>
 <p class="case-copy">This case study is based on the 28-page project report, including the architecture and dashboard evidence on pages 9–22 and the results, challenges and lessons learned on pages 23–25.</p>
-<div class="case-actions"><a class="primary" href="https://github.com/huzaifa-wk" target="_blank" rel="noopener noreferrer">Visit GitHub profile ↗</a><a class="secondary" href="https://www.linkedin.com/in/huzaifa-waheed-khan/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a class="secondary" href="index.html#projects">Back to main portfolio</a></div>
+<div class="case-actions"><a class="primary" href="https://github.com/huzaifa-wk" rel="noopener noreferrer" target="_blank">Visit GitHub profile ↗</a><a class="secondary" href="https://www.linkedin.com/in/huzaifa-waheed-khan/" rel="noopener noreferrer" target="_blank">Connect on LinkedIn ↗</a><a class="secondary" href="index.html#projects">Back to main portfolio</a></div>
 <p class="case-copy" style="font-size:.8rem;margin-top:20px">Project status: Completed lab implementation, documented in August 2026. The page describes the lab and test scenarios recorded in the report; it does not claim production deployment.</p>
 </div></section>
 </main>

@@ -1,35 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Mediroza General Hospital black-box web reconnaissance and security assessment — NetworkWalks Cybersecurity Internship, Batch B084.">
-<meta name="theme-color" content="#f7f9fc">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Mediroza General Hospital black-box web reconnaissance and security assessment — NetworkWalks Cybersecurity Internship, Batch B084." name="description"/>
+<meta content="#f7f9fc" name="theme-color"/>
 <title>Mediroza Hospital Security Assessment | Huzaifa Waheed Khan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#17243b;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--pale:#eff6ff;--bg:#f7f9fc}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.7}
-a{color:var(--blue);text-decoration:none}.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line)}nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 1.15rem "Space Grotesk";color:var(--ink)}.back{font-weight:700}
-.hero{padding:72px 0 42px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:.76rem}.hero h1{font:700 clamp(2.2rem,6vw,4rem)/1.08 "Space Grotesk";margin:12px 0}.lead{max-width:780px;color:var(--muted);font-size:1.08rem}.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.88rem;font-weight:600}
-section{padding:30px 0}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:16px 0;box-shadow:0 8px 24px rgba(15,23,42,.04)}h2,h3{font-family:"Space Grotesk"}h2{font-size:1.7rem;margin:0 0 16px}h3{font-size:1.12rem;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meta div{background:var(--pale);padding:15px;border-radius:12px}.meta small{display:block;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em}.meta strong{display:block;margin-top:3px}.muted{color:var(--muted)}ul{padding-left:22px}li{margin:7px 0}.phase{border-left:3px solid #93c5fd;padding:2px 0 2px 16px;margin:18px 0}.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:18px;color:#7c2d12}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn{display:inline-block;background:var(--blue);color:white;padding:11px 17px;border-radius:10px;font-weight:700}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}footer{padding:35px 0;color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
-@media(max-width:700px){.grid,.meta{grid-template-columns:1fr}.hero{padding-top:48px}.card{padding:20px}}
-</style>
-</head>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/><link href="report.css" rel="stylesheet"/></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">HWK.</a><a class="back" href="index.html#projects">← Back to portfolio</a></nav></header>
-<main class="wrap">
+<main class="wrap"><nav aria-label="On this page" class="toc"><a href="#part-1">Project and internship details</a><a href="#part-2">Project objective</a><a href="#part-3">Methodology</a><a href="#part-4">Key observations</a><a href="#part-5">Scope and limitations</a><a href="#part-6">Tools and technologies</a><a href="#part-7">Project documentation</a></nav>
 <div class="hero">
 <p class="eyebrow">CYBERSECURITY PROJECT · NETWORKWALKS</p>
-<h1>Mediroza General Hospital<br>Security Assessment</h1>
+<h1>Mediroza General Hospital<br/>Security Assessment</h1>
 <p class="lead">A documented black-box web reconnaissance and security-configuration review conducted as a Week 4 NetworkWalks cybersecurity internship project. The work focused on publicly observable information and non-invasive checks.</p>
 <div class="pills"><span class="pill">Batch B084</span><span class="pill">25 Oct – 29 Nov 2026 · Internship period</span><span class="pill">Week 4 project</span><span class="pill">Black-box assessment</span></div>
 </div>
-
-<section class="card">
+<section class="card" id="part-1">
 <h2>Project and internship details</h2>
 <div class="meta">
 <div><small>Program</small><strong>NetworkWalks Cybersecurity Internship</strong></div>
@@ -41,13 +33,11 @@ section{padding:30px 0}.card{background:#fff;border:1px solid var(--line);border
 </div>
 <p class="muted">The internship period and the project assessment period are different date ranges. The project report records 27 November 2026 as its submission date.</p>
 </section>
-
-<section>
+<section id="part-2">
 <h2>Project objective</h2>
 <div class="card"><p>The objective was to review the target's publicly observable web and domain configuration, document evidence, and identify security-hardening observations without attempting disruptive or unauthorized access.</p></div>
 </section>
-
-<section>
+<section id="part-3">
 <h2>Methodology</h2>
 <div class="grid">
 <div class="card"><div class="phase"><h3>01 · DNS reconnaissance</h3><p class="muted">Reviewed publicly available A, NS and MX records and WHOIS information using <strong>dig</strong> and <strong>whois</strong>.</p></div></div>
@@ -58,8 +48,7 @@ section{padding:30px 0}.card{background:#fff;border:1px solid var(--line);border
 <div class="card"><div class="phase"><h3>06 · Evidence and reporting</h3><p class="muted">Recorded observations, preserved supporting evidence and prepared a structured technical report with recommendations.</p></div></div>
 </div>
 </section>
-
-<section>
+<section id="part-4">
 <h2>Key observations</h2>
 <div class="card">
 <ul>
@@ -72,8 +61,7 @@ section{padding:30px 0}.card{background:#fff;border:1px solid var(--line);border
 </ul>
 </div>
 </section>
-
-<section>
+<section id="part-5">
 <h2>Scope and limitations</h2>
 <div class="notice"><strong>Important:</strong> This project documents reconnaissance and non-invasive security observations. The report does not claim that an exploitable vulnerability was confirmed.</div>
 <div class="card"><ul>
@@ -83,17 +71,15 @@ section{padding:30px 0}.card{background:#fff;border:1px solid var(--line);border
 <li>Testing outside the documented target scope was not performed.</li>
 </ul></div>
 </section>
-
-<section>
+<section id="part-6">
 <h2>Tools and technologies</h2>
 <div class="pills"><span class="pill">Kali Linux</span><span class="pill">dig</span><span class="pill">WHOIS</span><span class="pill">WhatWeb</span><span class="pill">curl</span><span class="pill">OpenSSL</span><span class="pill">DNS</span><span class="pill">TLS</span><span class="pill">Technical reporting</span></div>
 </section>
-
-<section class="card">
+<section class="card" id="part-7">
 <h2>Project documentation</h2>
 <p class="muted">The repository contains the project report and supporting reconnaissance material. Review the published report for the full evidence and detailed observations.</p>
 <div class="actions">
-<a class="btn" href="https://github.com/huzaifa-wk/Mediroza-Hospital-Penetration-Testing" target="_blank" rel="noopener noreferrer">View project repository ↗</a>
+<a class="btn" href="https://github.com/huzaifa-wk/Mediroza-Hospital-Penetration-Testing" rel="noopener noreferrer" target="_blank">View project repository ↗</a>
 <a class="btn secondary" href="index.html#projects">Back to all projects</a>
 </div>
 </section>

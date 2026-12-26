@@ -1,595 +1,212 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Technical case study of Huzaifa Waheed Khan's AI-SOC Assistant v4.8, an evidence-based Wazuh alert analysis and incident reporting project.">
-  <meta name="theme-color" content="#071b33">
-  <title>AI-SOC Assistant v4.8 | Huzaifa Waheed Khan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="case-study.css">
- 
-<style>
-  /* CASE STUDY — NAVY / BLUE THEME */
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Technical case study of Huzaifa Waheed Khan's AI-SOC Assistant v4.8, an evidence-based Wazuh alert analysis and incident reporting project." name="description"/>
+<meta content="#071b33" name="theme-color"/>
+<title>AI-SOC Assistant v4.8 | Huzaifa Waheed Khan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 
-  .case-hero {
-    padding: 78px 0 58px;
-    background: linear-gradient(135deg, #0b2945, #071b33 75%);
-    border-bottom: 1px solid #244766;
-  }
 
-  .case-hero .eyebrow,
-  .case-section .eyebrow {
-    color: #75caff;
-  }
 
-  .case-hero h1 {
-    max-width: 850px;
-    color: #f1f5f9;
-    font-size: clamp(2.45rem, 5vw, 4.2rem);
-  }
-
-  .case-hero h1 span,
-  .case-section h2 span {
-    color: #55b8ff;
-  }
-
-  .case-hero .lead {
-    max-width: 790px;
-    color: #c1d2e3;
-    font-size: 1.08rem;
-    line-height: 1.8;
-  }
-
-  .case-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 24px 0;
-  }
-
-  .case-meta span {
-    padding: 8px 12px;
-    border: 1px solid #315573;
-    border-radius: 7px;
-    background: #102f4c;
-    color: #dcecff;
-    font-size: .75rem;
-    font-weight: 600;
-  }
-
-  .case-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-  }
-
-  .case-section {
-    padding: 66px 0;
-    background: #071b33;
-    color: #f1f5f9;
-  }
-
-  .case-section.tint {
-    background: #0c2944;
-  }
-
-  .case-section h2 {
-    margin: 0 0 16px;
-    color: #f1f5f9;
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    line-height: 1.3;
-  }
-
-  .case-copy {
-    max-width: 800px;
-    color: #c1d2e3;
-    line-height: 1.8;
-  }
-
-  /* METRIC CARDS */
-
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  .metric,
-  .case-card {
-    padding: 24px;
-    border: 1px solid #294b68;
-    border-radius: 14px;
-    background: #102a43;
-    box-shadow: 0 10px 28px #020d1b35;
-    transition: transform .25s ease, border-color .25s ease;
-  }
-
-  .metric:hover,
-  .case-card:hover {
-    transform: translateY(-4px);
-    border-color: #55b8ff;
-  }
-
-  .metric b {
-    display: block;
-    color: #55b8ff;
-    font: 700 1.85rem "Space Grotesk", sans-serif;
-  }
-
-  .metric span {
-    color: #c1d2e3;
-    font-size: .85rem;
-  }
-
-  /* WORKFLOW */
-
-  .workflow-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 28px;
-  }
-
-  .workflow-step {
-    padding: 20px;
-    border: 1px solid #315573;
-    border-radius: 12px;
-    background: #102a43;
-    transition: transform .25s ease, border-color .25s ease;
-  }
-
-  .workflow-step:hover {
-    transform: translateY(-3px);
-    border-color: #55b8ff;
-  }
-
-  .workflow-step small {
-    color: #55b8ff;
-    font-weight: 700;
-    letter-spacing: .1em;
-  }
-
-  .workflow-step b {
-    display: block;
-    margin: 8px 0;
-    color: #f1f5f9;
-    font-size: .95rem;
-  }
-
-  .workflow-step p {
-    margin: 0;
-    color: #c1d2e3;
-    font-size: .82rem;
-    line-height: 1.6;
-  }
-
-  /* RESULT CARDS */
-
-  .result-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 26px;
-  }
-
-  .case-card h3 {
-    margin: 0 0 12px;
-    color: #75caff;
-    font-size: 1.08rem;
-  }
-
-  .case-card p,
-  .case-card li {
-    color: #c1d2e3;
-    font-size: .88rem;
-    line-height: 1.8;
-  }
-
-  .case-card strong {
-    color: #f1f5f9;
-  }
-
-  .case-card ul {
-    padding-left: 19px;
-    margin: 8px 0;
-  }
-
-  .case-card li {
-    margin-bottom: 5px;
-  }
-
-  /* TERMINAL OUTPUT */
-
-  .terminal-output {
-    margin-top: 22px;
-    padding: 24px;
-    border: 1px solid #315573;
-    border-radius: 13px;
-    background: #041321;
-    color: #dcecff;
-    box-shadow: 0 12px 30px #020d1b55;
-    font: .83rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace;
-    overflow-wrap: anywhere;
-  }
-
-  .terminal-output .green {
-    color: #65d6ad;
-  }
-
-  .terminal-output .blue {
-    color: #75caff;
-  }
-
-  .terminal-output .amber {
-    color: #ffd27a;
-  }
-
-  /* EVIDENCE NOTE */
-
-  .evidence-note {
-    margin-top: 24px;
-    padding: 20px 22px;
-    border-left: 4px solid #55b8ff;
-    border-radius: 0 10px 10px 0;
-    background: #123b5d;
-    color: #e0efff;
-    line-height: 1.8;
-  }
-
-  .stack-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-  }
-
-  .stack-tags span {
-    padding: 8px 12px;
-    border: 1px solid #315573;
-    border-radius: 7px;
-    background: #102f4c;
-    color: #dcecff;
-    font-size: .78rem;
-    font-weight: 600;
-  }
-
-  /* PROJECT EVIDENCE */
-
-  .evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 28px;
-  }
-
-  .evidence-card {
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid #315573;
-    border-radius: 14px;
-    background: #102a43;
-    box-shadow: 0 8px 24px #020d1b40;
-    transition: transform .25s ease, border-color .25s ease;
-  }
-
-  .evidence-card:hover {
-    transform: translateY(-4px);
-    border-color: #55b8ff;
-  }
-
-  .evidence-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 420px;
-    object-fit: contain;
-    background: #041321;
-    padding: 10px;
-  }
-
-  .evidence-card figcaption {
-    padding: 16px;
-    color: #c1d2e3;
-    font-size: .84rem;
-    line-height: 1.65;
-  }
-
-  .evidence-card figcaption strong {
-    display: block;
-    color: #75caff;
-    font-size: .95rem;
-    margin-bottom: 5px;
-  }
-
-  .evidence-disclaimer {
-    margin-top: 22px;
-    color: #b7c9dc;
-    font-size: .84rem;
-    line-height: 1.7;
-  }
-
-  /* NOTES AND FOOTER AREA */
-
-  .case-section .note {
-    margin-top: 22px;
-    color: #b7c9dc;
-    line-height: 1.7;
-  }
-
-  .back-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    align-items: center;
-    margin-top: 30px;
-  }
-
-  /* BUTTONS */
-
-  .case-hero .button.primary,
-  .case-section .button.primary {
-    background: linear-gradient(135deg, #75caff, #2998e5);
-    color: #061b30;
-    border: 1px solid #75caff;
-  }
-
-  .case-hero .button.secondary,
-  .case-section .button.secondary {
-    background: #123b5d;
-    color: #f1f5f9;
-    border: 1px solid #315573;
-  }
-
-  .case-hero .button:hover,
-  .case-section .button:hover {
-    filter: brightness(1.12);
-    transform: translateY(-2px);
-  }
-
-  /* RESPONSIVE DESIGN */
-
-  @media(max-width:760px) {
-    .case-grid,
-    .workflow-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .result-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media(max-width:650px) {
-    .evidence-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media(max-width:520px) {
-    .case-grid,
-    .workflow-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .case-hero {
-      padding: 55px 0 40px;
-    }
-
-    .case-section {
-      padding: 52px 0;
-    }
-  }
-</style>
-
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/><link href="report.css" rel="stylesheet"/></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <nav class="nav container" aria-label="Main navigation">
-    <a class="brand" href="index.html"><span class="brand-mark">H</span><span>HWK<span class="brand-period">.</span></span></a>
-    <div class="nav-links" style="display:flex">
-      <a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#learning">Training</a><a class="nav-cta" href="index.html#contact">Contact</a>
-    </div>
-  </nav>
+<nav aria-label="Main navigation" class="nav container">
+<a class="brand" href="index.html"><span class="brand-mark">H</span><span>HWK<span class="brand-period">.</span></span></a>
+<div class="nav-links" style="display:flex">
+<a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="index.html#learning">Training</a><a class="nav-cta" href="index.html#contact">Contact</a>
+</div>
+</nav>
 </header>
-<main id="main">
-  <section class="case-hero">
-    <div class="container">
-      <p class="eyebrow"><i class="status-dot"></i> FEATURED PROJECT / TECHNICAL CASE STUDY</p>
-      <h1>AI-SOC <span>Assistant</span> v4.8</h1>
-      <p class="lead">A Python-based, AI-assisted Security Operations project that processes structured Wazuh alerts, evaluates risk, classifies incidents, assesses available evidence, and produces analyst-oriented incident reports.</p>
-      <div class="case-meta"><span>Personal cybersecurity project</span><span>Version 4.8 · Frozen release</span><span>Python</span><span>Wazuh</span><span>Evidence-based analysis</span></div>
-      <div class="case-actions">
-        <a class="button primary" href="https://github.com/huzaifa-wk/AI-SOC-Assistant" target="_blank" rel="noopener noreferrer">View source repository ↗</a>
-        <a class="button secondary" href="index.html#projects">Back to portfolio</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section container">
-    <p class="eyebrow">01 / PROJECT OVERVIEW</p>
-    <h2>Turning security alerts into <span>structured investigations.</span></h2>
-    <p class="case-copy">The project was developed to organize the analysis of Wazuh security alerts through a repeatable processing pipeline. It combines deterministic processing stages with AI-assisted analysis, while keeping observed facts separate from interpretations and unconfirmed possibilities.</p>
-    <div class="case-grid">
-      <div class="metric"><b>9 stages</b><span>Documented analysis pipeline</span></div>
-      <div class="metric"><b>55/100</b><span>Risk score in the documented sample test</span></div>
-      <div class="metric"><b>v4.8</b><span>Finalized, frozen project release</span></div>
-    </div>
-  </section>
-
-  <section class="case-section tint">
-    <div class="container">
-      <p class="eyebrow">02 / SYSTEM WORKFLOW</p>
-      <h2>From Wazuh alert to <span>incident report.</span></h2>
-      <p class="case-copy">The documented processing sequence is shown below. Each stage contributes structured context to the next stage.</p>
-      <div class="workflow-grid">
-        <div class="workflow-step"><small>01</small><b>Wazuh Alert</b><p>Receives the structured security event.</p></div>
-        <div class="workflow-step"><small>02</small><b>Parser</b><p>Extracts relevant alert fields.</p></div>
-        <div class="workflow-step"><small>03</small><b>Alert Formatter</b><p>Organizes alert details for downstream processing.</p></div>
-        <div class="workflow-step"><small>04</small><b>Threat Intelligence</b><p>Adds applicable external context where available.</p></div>
-        <div class="workflow-step"><small>05</small><b>Risk Engine</b><p>Calculates a deterministic risk score.</p></div>
-        <div class="workflow-step"><small>06</small><b>Incident Classification</b><p>Identifies the incident type and category.</p></div>
-        <div class="workflow-step"><small>07</small><b>Evidence Assessment</b><p>Separates confirmed evidence from suspicious and unconfirmed items.</p></div>
-        <div class="workflow-step"><small>08</small><b>AI SOC Analysis</b><p>Produces investigation guidance and remediation recommendations.</p></div>
-        <div class="workflow-step"><small>09</small><b>Incident Report</b><p>Generates a structured Markdown report.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section container">
-    <p class="eyebrow">03 / DOCUMENTED TEST RESULT</p>
-    <h2>Sample SSH authentication alert <span>analysis.</span></h2>
-    <p class="case-copy">The technical report documents a sample Wazuh alert for multiple SSH authentication failures. The project processed the alert through its analysis pipeline and generated the following results.</p>
-    <div class="result-grid">
-      <article class="case-card">
-        <h3>Alert context</h3>
-        <ul>
-          <li>Wazuh rule ID: <strong>5763</strong></li>
-          <li>Rule level: <strong>10</strong></li>
-          <li>Description: Multiple SSH authentication failures</li>
-          <li>Protocol: <strong>SSH</strong></li>
-          <li>Primary MITRE technique: <strong>T1110.001 – Password Guessing</strong></li>
-          <li>Additional mapped technique: <strong>T1021.004 – SSH</strong></li>
-        </ul>
-      </article>
-      <article class="case-card">
-        <h3>Risk and classification</h3>
-        <ul>
-          <li>Risk score: <strong>55/100</strong></li>
-          <li>Risk level: <strong>HIGH</strong></li>
-          <li>Incident status: <strong>SUSPICIOUS</strong></li>
-          <li>Confidence: <strong>MEDIUM</strong></li>
-          <li>Incident type: <strong>SSH Brute Force</strong></li>
-          <li>Category: <strong>Credential Attack</strong></li>
-        </ul>
-      </article>
-    </div>
-    <div class="terminal-output" aria-label="Documented sample risk assessment output">
-      <span class="green">========== RISK ASSESSMENT ==========</span><br>
-      Risk Score&nbsp;&nbsp;&nbsp;&nbsp;: 55/100<br>
-      Risk Level&nbsp;&nbsp;&nbsp;&nbsp;: <span class="amber">HIGH</span><br>
-      Incident Status: <span class="amber">SUSPICIOUS</span><br>
-      Confidence&nbsp;&nbsp;&nbsp;&nbsp;: MEDIUM<br><br>
-      <span class="blue">========== CLASSIFICATION ==========</span><br>
-      Incident Type : SSH Brute Force<br>
-      Attack Category: Credential Attack<br>
+<main id="main"><nav aria-label="On this page" class="toc"><a href="#part-1">Turning security alerts into structured investigations.</a><a href="#part-2">From Wazuh alert to incident report.</a><a href="#part-3">Sample SSH authentication alert analysis.</a><a href="#part-4">What the alert did — and did not prove.</a><a href="#part-5">Structured analysis for analyst review.</a><a href="#part-6">Tools and implementation areas.</a><a href="#evidence">Documented outputs from the v4.8 test.</a><a href="#part-8">Explore the implementation.</a></nav>
+<section class="case-hero">
+<div class="container">
+<p class="eyebrow"><i class="status-dot"></i> FEATURED PROJECT / TECHNICAL CASE STUDY</p>
+<h1>AI-SOC <span>Assistant</span> v4.8</h1>
+<p class="lead">A Python-based, AI-assisted Security Operations project that processes structured Wazuh alerts, evaluates risk, classifies incidents, assesses available evidence, and produces analyst-oriented incident reports.</p>
+<div class="case-meta"><span>Personal cybersecurity project</span><span>Version 4.8 · Frozen release</span><span>Python</span><span>Wazuh</span><span>Evidence-based analysis</span></div>
+<div class="case-actions">
+<a class="button primary" href="https://github.com/huzaifa-wk/AI-SOC-Assistant" rel="noopener noreferrer" target="_blank">View source repository ↗</a>
+<a class="button secondary" href="index.html#projects">Back to portfolio</a>
+</div>
+</div>
+</section>
+<section class="case-section container" id="part-1">
+<p class="eyebrow">01 / PROJECT OVERVIEW</p>
+<h2>Turning security alerts into <span>structured investigations.</span></h2>
+<p class="case-copy">The project was developed to organize the analysis of Wazuh security alerts through a repeatable processing pipeline. It combines deterministic processing stages with AI-assisted analysis, while keeping observed facts separate from interpretations and unconfirmed possibilities.</p>
+<div class="case-grid">
+<div class="metric"><b>9 stages</b><span>Documented analysis pipeline</span></div>
+<div class="metric"><b>55/100</b><span>Risk score in the documented sample test</span></div>
+<div class="metric"><b>v4.8</b><span>Finalized, frozen project release</span></div>
+</div>
+</section>
+<section class="case-section tint" id="part-2">
+<div class="container">
+<p class="eyebrow">02 / SYSTEM WORKFLOW</p>
+<h2>From Wazuh alert to <span>incident report.</span></h2>
+<p class="case-copy">The documented processing sequence is shown below. Each stage contributes structured context to the next stage.</p>
+<div class="workflow-grid">
+<div class="workflow-step"><small>01</small><b>Wazuh Alert</b><p>Receives the structured security event.</p></div>
+<div class="workflow-step"><small>02</small><b>Parser</b><p>Extracts relevant alert fields.</p></div>
+<div class="workflow-step"><small>03</small><b>Alert Formatter</b><p>Organizes alert details for downstream processing.</p></div>
+<div class="workflow-step"><small>04</small><b>Threat Intelligence</b><p>Adds applicable external context where available.</p></div>
+<div class="workflow-step"><small>05</small><b>Risk Engine</b><p>Calculates a deterministic risk score.</p></div>
+<div class="workflow-step"><small>06</small><b>Incident Classification</b><p>Identifies the incident type and category.</p></div>
+<div class="workflow-step"><small>07</small><b>Evidence Assessment</b><p>Separates confirmed evidence from suspicious and unconfirmed items.</p></div>
+<div class="workflow-step"><small>08</small><b>AI SOC Analysis</b><p>Produces investigation guidance and remediation recommendations.</p></div>
+<div class="workflow-step"><small>09</small><b>Incident Report</b><p>Generates a structured Markdown report.</p></div>
+</div>
+</div>
+</section>
+<section class="case-section container" id="part-3">
+<p class="eyebrow">03 / DOCUMENTED TEST RESULT</p>
+<h2>Sample SSH authentication alert <span>analysis.</span></h2>
+<p class="case-copy">The technical report documents a sample Wazuh alert for multiple SSH authentication failures. The project processed the alert through its analysis pipeline and generated the following results.</p>
+<div class="result-grid">
+<article class="case-card">
+<h3>Alert context</h3>
+<ul>
+<li>Wazuh rule ID: <strong>5763</strong></li>
+<li>Rule level: <strong>10</strong></li>
+<li>Description: Multiple SSH authentication failures</li>
+<li>Protocol: <strong>SSH</strong></li>
+<li>Primary MITRE technique: <strong>T1110.001 – Password Guessing</strong></li>
+<li>Additional mapped technique: <strong>T1021.004 – SSH</strong></li>
+</ul>
+</article>
+<article class="case-card">
+<h3>Risk and classification</h3>
+<ul>
+<li>Risk score: <strong>55/100</strong></li>
+<li>Risk level: <strong>HIGH</strong></li>
+<li>Incident status: <strong>SUSPICIOUS</strong></li>
+<li>Confidence: <strong>MEDIUM</strong></li>
+<li>Incident type: <strong>SSH Brute Force</strong></li>
+<li>Category: <strong>Credential Attack</strong></li>
+</ul>
+</article>
+</div>
+<div aria-label="Documented sample risk assessment output" class="terminal-output">
+<span class="green">========== RISK ASSESSMENT ==========</span><br/>
+      Risk Score    : 55/100<br/>
+      Risk Level    : <span class="amber">HIGH</span><br/>
+      Incident Status: <span class="amber">SUSPICIOUS</span><br/>
+      Confidence    : MEDIUM<br/><br/>
+<span class="blue">========== CLASSIFICATION ==========</span><br/>
+      Incident Type : SSH Brute Force<br/>
+      Attack Category: Credential Attack<br/>
       Primary Technique: T1110.001 – Password Guessing
     </div>
-    <p class="note">These values are from the documented sample test in the project report. They are not live monitoring statistics or a claim of a real-world compromise.</p>
-  </section>
-
-  <section class="case-section tint">
-    <div class="container">
-      <p class="eyebrow">04 / EVIDENCE-BASED ANALYSIS</p>
-      <h2>What the alert did — and <span>did not prove.</span></h2>
-      <p class="case-copy">A key design principle is to avoid turning suspicious activity into an unsupported compromise claim.</p>
-      <div class="result-grid">
-        <article class="case-card">
-          <h3>Confirmed observations</h3>
-          <ul>
-            <li>Wazuh generated the documented alert.</li>
-            <li>The alert described multiple SSH authentication failures.</li>
-            <li>The alert included a source IP and associated MITRE technique references.</li>
-          </ul>
-        </article>
-        <article class="case-card">
-          <h3>Not confirmed by this alert alone</h3>
-          <ul>
-            <li>Successful authentication.</li>
-            <li>Credential compromise.</li>
-            <li>Successful lateral movement.</li>
-            <li>Command execution or host compromise.</li>
-          </ul>
-        </article>
-      </div>
-      <p class="evidence-note"><strong>Analyst takeaway:</strong> repeated authentication failures can indicate password-guessing activity, but additional log correlation and investigation are needed before confirming account compromise or unauthorized access.</p>
-    </div>
-  </section>
-
-  <section class="case-section container">
-    <p class="eyebrow">05 / OUTPUT & CAPABILITIES</p>
-    <h2>Structured analysis for <span>analyst review.</span></h2>
-    <div class="result-grid">
-      <article class="case-card">
-        <h3>AI-assisted analysis output</h3>
-        <p>The documented analysis includes an executive summary, attack assessment, investigation steps, remediation recommendations, and a final SOC analyst conclusion.</p>
-      </article>
-      <article class="case-card">
-        <h3>Generated incident report</h3>
-        <p>The system generated a Markdown incident report and stored it in the project's reports directory, combining structured alert context, risk results, evidence assessment, and AI-assisted analysis.</p>
-      </article>
-      <article class="case-card">
-        <h3>Threat-intelligence context</h3>
-        <p>The pipeline includes threat-intelligence processing where applicable. Private/internal IP addresses may not have meaningful public reputation results, so unavailable context must not be treated as proof of safety or maliciousness.</p>
-      </article>
-      <article class="case-card">
-        <h3>Deterministic risk evaluation</h3>
-        <p>The risk engine applies defined scoring factors to produce a repeatable score, while confidence and incident status remain separate assessment fields.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="case-section tint">
-    <div class="container">
-      <p class="eyebrow">06 / TECHNOLOGY & ENGINEERING</p>
-      <h2>Tools and <span>implementation areas.</span></h2>
-      <p class="case-copy">The documented project stack and integrations include:</p>
-      <div class="stack-tags"><span>Python</span><span>Wazuh</span><span>Google Gemini API</span><span>Threat Intelligence APIs</span><span>REST APIs</span><span>JSON</span><span>Git</span><span>Markdown reporting</span></div>
-      <div class="result-grid">
-        <article class="case-card">
-          <h3>Engineering principles</h3>
-          <ul>
-            <li>Separate facts from interpretations.</li>
-            <li>Use deterministic risk scoring.</li>
-            <li>Represent uncertainty explicitly.</li>
-            <li>Keep analysis traceable to alert evidence.</li>
-          </ul>
-        </article>
-        <article class="case-card">
-          <h3>Scope and limitations</h3>
-          <ul>
-            <li>AI output supports analyst review; it does not replace human investigation.</li>
-            <li>A suspicious alert does not independently prove compromise.</li>
-            <li>Threat-intelligence results depend on source coverage and IP context.</li>
-            <li>The documented test is a sample alert analysis, not a production SOC deployment claim.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="case-section container" id="evidence">
-    <p class="eyebrow">06 / PROJECT EVIDENCE</p>
-    <h2>Documented outputs from <span>the v4.8 test.</span></h2>
-    <p class="case-copy">The following genuine screenshots were extracted from the project's technical report, pages 21–30. They show the sample alert and the outputs documented during testing.</p>
-    <div class="evidence-grid">
-      <figure class="evidence-card"><img src="evidence/wazuh-alert.png" alt="Wazuh SSH authentication failure alert processed by the AI-SOC Assistant" loading="lazy"><figcaption><strong>01. Wazuh alert input</strong>Sample alert showing Rule ID 5763 and multiple SSH authentication failures. (Report, page 21)</figcaption></figure>
-      <figure class="evidence-card"><img src="evidence/risk-assessment.png" alt="Risk engine output showing score 55 out of 100, HIGH risk, suspicious status and medium confidence" loading="lazy"><figcaption><strong>02. Deterministic risk assessment</strong>Documented score of 55/100, HIGH risk, SUSPICIOUS status and MEDIUM confidence. (Page 22)</figcaption></figure>
-      <figure class="evidence-card"><img src="evidence/evidence-assessment.png" alt="Evidence assessment output separating confirmed evidence, suspicious observations and unconfirmed conditions" loading="lazy"><figcaption><strong>03. Evidence assessment</strong>Separates confirmed observations, suspicious activity and conditions that remain unconfirmed. (Page 23)</figcaption></figure>
-      <figure class="evidence-card"><img src="evidence/ai-soc-analysis.png" alt="AI SOC analysis output with executive summary, attack assessment, investigation steps and recommendations" loading="lazy"><figcaption><strong>04. AI-assisted SOC analysis</strong>Shows the generated executive summary, assessment, investigation guidance and recommendations. (Page 24)</figcaption></figure>
-      <figure class="evidence-card"><img src="evidence/incident-report.png" alt="Generated Markdown incident report with incident ID, severity, risk score and alert context" loading="lazy"><figcaption><strong>05. Generated incident report</strong>Markdown report containing incident metadata, severity, risk and structured alert context. (Page 25)</figcaption></figure>
-      <figure class="evidence-card"><img src="evidence/report-conclusion.png" alt="Final section of generated SOC incident report with analyst conclusion and evidence disclaimer" loading="lazy"><figcaption><strong>06. Report conclusion</strong>Documents a suspicious classification and explicitly states that the evidence is insufficient to confirm compromise. (Page 30)</figcaption></figure>
-    </div>
-    <p class="evidence-disclaimer">Evidence note: these are screenshots from a documented sample test in a controlled environment. They are not live production monitoring results or proof of a real-world compromise.</p>
-  </section>
-
-  <section class="case-section container">
-    <p class="eyebrow">07 / PROJECT LINKS</p>
-    <h2>Explore the <span>implementation.</span></h2>
-    <p class="case-copy">The repository contains the project source and implementation details. The technical report documents the sample alert, risk assessment, incident classification, evidence assessment, AI SOC analysis, and generated incident report.</p>
-    <div class="case-actions">
-      <a class="button primary" href="https://github.com/huzaifa-wk/AI-SOC-Assistant" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a>
-      <a class="button secondary" href="https://www.linkedin.com/in/huzaifa-waheed-khan/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
-      <a class="button secondary" href="index.html">Return to portfolio</a>
-    </div>
-    <p class="note">Project status: v4.8 is a frozen release. This page describes the documented implementation and sample test results; it does not imply ongoing development or production deployment.</p>
-  </section>
+<p class="note">These values are from the documented sample test in the project report. They are not live monitoring statistics or a claim of a real-world compromise.</p>
+</section>
+<section class="case-section tint" id="part-4">
+<div class="container">
+<p class="eyebrow">04 / EVIDENCE-BASED ANALYSIS</p>
+<h2>What the alert did — and <span>did not prove.</span></h2>
+<p class="case-copy">A key design principle is to avoid turning suspicious activity into an unsupported compromise claim.</p>
+<div class="result-grid">
+<article class="case-card">
+<h3>Confirmed observations</h3>
+<ul>
+<li>Wazuh generated the documented alert.</li>
+<li>The alert described multiple SSH authentication failures.</li>
+<li>The alert included a source IP and associated MITRE technique references.</li>
+</ul>
+</article>
+<article class="case-card">
+<h3>Not confirmed by this alert alone</h3>
+<ul>
+<li>Successful authentication.</li>
+<li>Credential compromise.</li>
+<li>Successful lateral movement.</li>
+<li>Command execution or host compromise.</li>
+</ul>
+</article>
+</div>
+<p class="evidence-note"><strong>Analyst takeaway:</strong> repeated authentication failures can indicate password-guessing activity, but additional log correlation and investigation are needed before confirming account compromise or unauthorized access.</p>
+</div>
+</section>
+<section class="case-section container" id="part-5">
+<p class="eyebrow">05 / OUTPUT &amp; CAPABILITIES</p>
+<h2>Structured analysis for <span>analyst review.</span></h2>
+<div class="result-grid">
+<article class="case-card">
+<h3>AI-assisted analysis output</h3>
+<p>The documented analysis includes an executive summary, attack assessment, investigation steps, remediation recommendations, and a final SOC analyst conclusion.</p>
+</article>
+<article class="case-card">
+<h3>Generated incident report</h3>
+<p>The system generated a Markdown incident report and stored it in the project's reports directory, combining structured alert context, risk results, evidence assessment, and AI-assisted analysis.</p>
+</article>
+<article class="case-card">
+<h3>Threat-intelligence context</h3>
+<p>The pipeline includes threat-intelligence processing where applicable. Private/internal IP addresses may not have meaningful public reputation results, so unavailable context must not be treated as proof of safety or maliciousness.</p>
+</article>
+<article class="case-card">
+<h3>Deterministic risk evaluation</h3>
+<p>The risk engine applies defined scoring factors to produce a repeatable score, while confidence and incident status remain separate assessment fields.</p>
+</article>
+</div>
+</section>
+<section class="case-section tint" id="part-6">
+<div class="container">
+<p class="eyebrow">06 / TECHNOLOGY &amp; ENGINEERING</p>
+<h2>Tools and <span>implementation areas.</span></h2>
+<p class="case-copy">The documented project stack and integrations include:</p>
+<div class="stack-tags"><span>Python</span><span>Wazuh</span><span>Google Gemini API</span><span>Threat Intelligence APIs</span><span>REST APIs</span><span>JSON</span><span>Git</span><span>Markdown reporting</span></div>
+<div class="result-grid">
+<article class="case-card">
+<h3>Engineering principles</h3>
+<ul>
+<li>Separate facts from interpretations.</li>
+<li>Use deterministic risk scoring.</li>
+<li>Represent uncertainty explicitly.</li>
+<li>Keep analysis traceable to alert evidence.</li>
+</ul>
+</article>
+<article class="case-card">
+<h3>Scope and limitations</h3>
+<ul>
+<li>AI output supports analyst review; it does not replace human investigation.</li>
+<li>A suspicious alert does not independently prove compromise.</li>
+<li>Threat-intelligence results depend on source coverage and IP context.</li>
+<li>The documented test is a sample alert analysis, not a production SOC deployment claim.</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+<section class="case-section container" id="evidence">
+<p class="eyebrow">06 / PROJECT EVIDENCE</p>
+<h2>Documented outputs from <span>the v4.8 test.</span></h2>
+<p class="case-copy">The following genuine screenshots were extracted from the project's technical report, pages 21–30. They show the sample alert and the outputs documented during testing.</p>
+<div class="evidence-grid">
+<figure class="evidence-card"><img alt="Wazuh SSH authentication failure alert processed by the AI-SOC Assistant" loading="lazy" src="evidence/wazuh-alert.png"/><figcaption><strong>01. Wazuh alert input</strong>Sample alert showing Rule ID 5763 and multiple SSH authentication failures. (Report, page 21)</figcaption></figure>
+<figure class="evidence-card"><img alt="Risk engine output showing score 55 out of 100, HIGH risk, suspicious status and medium confidence" loading="lazy" src="evidence/risk-assessment.png"/><figcaption><strong>02. Deterministic risk assessment</strong>Documented score of 55/100, HIGH risk, SUSPICIOUS status and MEDIUM confidence. (Page 22)</figcaption></figure>
+<figure class="evidence-card"><img alt="Evidence assessment output separating confirmed evidence, suspicious observations and unconfirmed conditions" loading="lazy" src="evidence/evidence-assessment.png"/><figcaption><strong>03. Evidence assessment</strong>Separates confirmed observations, suspicious activity and conditions that remain unconfirmed. (Page 23)</figcaption></figure>
+<figure class="evidence-card"><img alt="AI SOC analysis output with executive summary, attack assessment, investigation steps and recommendations" loading="lazy" src="evidence/ai-soc-analysis.png"/><figcaption><strong>04. AI-assisted SOC analysis</strong>Shows the generated executive summary, assessment, investigation guidance and recommendations. (Page 24)</figcaption></figure>
+<figure class="evidence-card"><img alt="Generated Markdown incident report with incident ID, severity, risk score and alert context" loading="lazy" src="evidence/incident-report.png"/><figcaption><strong>05. Generated incident report</strong>Markdown report containing incident metadata, severity, risk and structured alert context. (Page 25)</figcaption></figure>
+<figure class="evidence-card"><img alt="Final section of generated SOC incident report with analyst conclusion and evidence disclaimer" loading="lazy" src="evidence/report-conclusion.png"/><figcaption><strong>06. Report conclusion</strong>Documents a suspicious classification and explicitly states that the evidence is insufficient to confirm compromise. (Page 30)</figcaption></figure>
+</div>
+<p class="evidence-disclaimer">Evidence note: these are screenshots from a documented sample test in a controlled environment. They are not live production monitoring results or proof of a real-world compromise.</p>
+</section>
+<section class="case-section container" id="part-8">
+<p class="eyebrow">07 / PROJECT LINKS</p>
+<h2>Explore the <span>implementation.</span></h2>
+<p class="case-copy">The repository contains the project source and implementation details. The technical report documents the sample alert, risk assessment, incident classification, evidence assessment, AI SOC analysis, and generated incident report.</p>
+<div class="case-actions">
+<a class="button primary" href="https://github.com/huzaifa-wk/AI-SOC-Assistant" rel="noopener noreferrer" target="_blank">Open GitHub repository ↗</a>
+<a class="button secondary" href="https://www.linkedin.com/in/huzaifa-waheed-khan/" rel="noopener noreferrer" target="_blank">Connect on LinkedIn ↗</a>
+<a class="button secondary" href="index.html">Return to portfolio</a>
+</div>
+<p class="note">Project status: v4.8 is a frozen release. This page describes the documented implementation and sample test results; it does not imply ongoing development or production deployment.</p>
+</section>
 </main>
 <footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">H</span><span>HWK<span class="brand-period">.</span></span></a><p>© <span id="year"></span> Huzaifa Waheed Khan. Built with care and a security-first mindset.</p><a href="#main">Back to top ↑</a></div></footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
